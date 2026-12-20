@@ -1,0 +1,14 @@
+{
+    "name": "omerfatihozdemir3866-cyber/tc-dogrula",
+    "description": "TC Kimlik numarası doğrulama",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "TcDogrula\\": "php/src/"
+        }
+    }
+}

@@ -69,7 +69,7 @@ jobs:
     steps:
       - run: |
           cargo init --name deneme
-          cargo add tc-dogrula --git "$DEPO" --tag rust/v1.0.0
+          cargo add tc-dogrula
           echo 'fn main() { assert!(tc_dogrula::dogrula("19191909122")); assert_eq!(tc_dogrula::neden("10000000147"), Some(tc_dogrula::Hata::Hane11)); }' > src/main.rs
           cargo run
   swift:

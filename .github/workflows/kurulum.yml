@@ -1,0 +1,110 @@
+# DILLER.md ve README'deki kurulum yollarını yayınlanmış sürümlerle dener.
+name: Kurulum denemesi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  DEPO: https://github.com/omerfatihozdemir3866-cyber/tc-dogrula
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '{"type":"module"}' > package.json
+          npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.1.0
+          echo "import {dogrula,neden} from 'tc-dogrula'; if(!dogrula('19191909122')||neden('10000000147').kod!=='HANE_11') process.exit(1)" > a.js
+          node a.js
+  python:
+    runs-on: ubuntu-latest
+    container: python:3.13
+    steps:
+      - run: |
+          pip install "git+$DEPO@python/v1.0.0#subdirectory=python"
+          python -c "from tc_dogrula import dogrula, neden; assert dogrula('19191909122') and neden('10000000147').kod == 'HANE_11'"
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          composer init -n --name=deneme/deneme
+          composer config repositories.tc-dogrula vcs "$DEPO"
+          composer require -n "omerfatihozdemir3866-cyber/tc-dogrula:^1.1"
+          php -r "require 'vendor/autoload.php'; use TcDogrula\TcKimlik; exit(TcKimlik::dogrula('19191909122') && TcKimlik::neden('10000000147')['kod'] === 'HANE_11' ? 0 : 1);"
+  java:
+    runs-on: ubuntu-latest
+    container: eclipse-temurin:11
+    steps:
+      - run: |
+          curl -fsSLO "$DEPO/releases/download/java/v1.0.0/tc-dogrula-1.0.0.jar"
+          echo 'import tcdogrula.TcKimlik; class A { public static void main(String[] a) { if (!TcKimlik.dogrula("19191909122") || TcKimlik.neden("10000000147") != TcKimlik.Hata.HANE_11) System.exit(1); } }' > A.java
+          java -cp tc-dogrula-1.0.0.jar A.java
+  csharp:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:8.0
+    steps:
+      - run: |
+          dotnet new console -o deneme && cd deneme && mkdir paketler
+          curl -fsSL -o paketler/TcDogrula.1.0.0.nupkg "$DEPO/releases/download/csharp/v1.0.0/TcDogrula.1.0.0.nupkg"
+          dotnet add package TcDogrula --source ./paketler
+          echo 'using TcDogrula; return TcKimlik.Dogrula("19191909122") && TcKimlik.Neden("10000000147")?.Kod == "HANE_11" ? 0 : 1;' > Program.cs
+          dotnet run
+  go:
+    runs-on: ubuntu-latest
+    container: golang:1
+    steps:
+      - run: |
+          go mod init deneme
+          go get github.com/omerfatihozdemir3866-cyber/tc-dogrula/go@v1.0.0
+          printf 'package main\nimport ("os"; tcdogrula "github.com/omerfatihozdemir3866-cyber/tc-dogrula/go")\nfunc main() { if !tcdogrula.Dogrula("19191909122") || tcdogrula.Neden("10000000147") != tcdogrula.ErrHane11 { os.Exit(1) } }\n' > main.go
+          go run .
+  rust:
+    runs-on: ubuntu-latest
+    container: rust:latest
+    steps:
+      - run: |
+          cargo init --name deneme
+          cargo add tc-dogrula --git "$DEPO" --tag rust/v1.0.0
+          echo 'fn main() { assert!(tc_dogrula::dogrula("19191909122")); assert_eq!(tc_dogrula::neden("10000000147"), Some(tc_dogrula::Hata::Hane11)); }' > src/main.rs
+          cargo run
+  swift:
+    runs-on: ubuntu-latest
+    container: swift:latest
+    steps:
+      - run: |
+          mkdir -p Sources/deneme
+          cat > Package.swift <<SON
+          // swift-tools-version:5.9
+          import PackageDescription
+          let package = Package(name: "deneme", dependencies: [.package(url: "$DEPO", from: "1.1.0")],
+            targets: [.executableTarget(name: "deneme", dependencies: [.product(name: "TcDogrula", package: "tc-dogrula")])])
+          SON
+          echo 'import TcDogrula; precondition(TcKimlik.dogrula("19191909122") && TcKimlik.neden("10000000147") == .hane11)' > Sources/deneme/main.swift
+          swift run
+  dart:
+    runs-on: ubuntu-latest
+    container: dart:stable
+    steps:
+      - run: |
+          cat > pubspec.yaml <<SON
+          name: deneme
+          environment:
+            sdk: ^3.0.0
+          dependencies:
+            tc_dogrula:
+              git:
+                url: $DEPO
+                path: dart
+                ref: dart/v1.0.0
+          SON
+          dart pub get
+          mkdir bin
+          echo "import 'dart:io'; import 'package:tc_dogrula/tc_dogrula.dart'; void main() { if (!dogrula('19191909122') || neden('10000000147') != Hata.hane11) exit(1); }" > bin/deneme.dart
+          dart run

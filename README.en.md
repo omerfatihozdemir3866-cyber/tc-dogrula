@@ -1,11 +1,13 @@
 # tc-dogrula
 
-A small, dependency-free JavaScript library that checks whether a Turkish identity number (TC Kimlik No, TCKN) follows the checksum rule. Works in Node.js and browsers.
+A small, dependency-free library that checks whether a Turkish identity number (TC Kimlik No, TCKN) follows the checksum rule.
+
+This page covers JavaScript (Node.js and browsers). For **Python, PHP, Java, C#, Go, Rust, Swift and Dart**, see the install commands and examples in [DILLER.md](DILLER.md) (in Turkish).
 
 Not on npm yet. Install from GitHub (Node.js 20 or later):
 
 ```
-npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.0.0
+npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.1.0
 ```
 
 ```js
@@ -19,7 +21,7 @@ Error codes: `TIP` (not a string or number), `RAKAM` (non-digit characters or em
 
 ## Why another one?
 
-The 10th digit is (sum of odd-position digits x 7 - sum of even-position digits) mod 10. Many implementations use `% 10` directly, but in JavaScript, PHP, Java, C# and Go the result of `%` can be negative. They reject 95,245 of the 900 million possible valid numbers, about 1 in 9,450.
+The 10th digit is (sum of odd-position digits x 7 - sum of even-position digits) mod 10. Many implementations use `% 10` directly, but in JavaScript, PHP, Java, C#, Go, Rust and Swift the result of `%` can be negative. They reject 95,245 of the 900 million possible valid numbers, about 1 in 9,450.
 
 [test-numaralari.json](test-numaralari.json) contains synthetic valid (`gecerli`) and invalid (`gecersiz`) numbers you can use to test code in any language. If your code rejects `19191909122`, it has this bug.
 

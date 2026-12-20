@@ -47,10 +47,10 @@ TcKimlik.neden("10000000147");   // HANE_11
 
 ## C#
 
-.NET Standard 2.0 destekleyen bütün .NET sürümleri. [csharp/v1.0.0 sürümünden](https://github.com/omerfatihozdemir3866-cyber/tc-dogrula/releases/tag/csharp/v1.0.0) `TcDogrula.1.0.0.nupkg` dosyasını `paketler` adlı bir klasöre indirin.
+.NET Standard 2.0 destekleyen bütün .NET sürümleri.
 
 ```
-dotnet add package TcDogrula --source ./paketler
+dotnet add package TcDogrula
 ```
 
 ```csharp

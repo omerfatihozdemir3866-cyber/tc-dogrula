@@ -2,7 +2,7 @@
 
 Her dilde aynı iki işlev vardır: `dogrula` numaranın kurala uyup uymadığını, `neden` ise neden uymadığını söyler. Hata kodları bütün dillerde aynıdır ([liste](README.md#kullanım)).
 
-JavaScript için [README](README.md) dosyasına bakın. Paketler henüz npm, PyPI, Packagist gibi yerlerde değildir, doğrudan GitHub'dan kurulur.
+JavaScript için [README](README.md) dosyasına bakın. Aşağıdaki paketler doğrudan GitHub'dan kurulur.
 
 ## Python
 
@@ -24,7 +24,6 @@ neden("10000000147").kod  # "HANE_11"
 PHP 8.1 veya üstü.
 
 ```
-composer config repositories.tc-dogrula vcs https://github.com/omerfatihozdemir3866-cyber/tc-dogrula
 composer require omerfatihozdemir3866-cyber/tc-dogrula:^1.1
 ```
 

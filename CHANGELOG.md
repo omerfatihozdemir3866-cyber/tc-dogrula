@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 1.1.1
+
+- JavaScript sürümü npm'de yayınlandı. Kodda değişiklik yok.
+
 ## 1.1.0
 
 - Python, PHP, Java, C#, Go, Rust, Swift ve Dart sürümleri eklendi.

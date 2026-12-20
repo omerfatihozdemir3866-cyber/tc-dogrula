@@ -24,7 +24,6 @@ neden("10000000147").kod  # "HANE_11"
 PHP 8.1 veya üstü.
 
 ```
-composer config repositories.tc-dogrula vcs https://github.com/omerfatihozdemir3866-cyber/tc-dogrula
 composer require omerfatihozdemir3866-cyber/tc-dogrula:^1.1
 ```
 

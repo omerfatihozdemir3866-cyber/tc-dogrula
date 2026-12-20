@@ -35,7 +35,6 @@ jobs:
     steps:
       - run: |
           composer init -n --name=deneme/deneme
-          composer config repositories.tc-dogrula vcs "$DEPO"
           composer require -n "omerfatihozdemir3866-cyber/tc-dogrula:^1.1"
           php -r "require 'vendor/autoload.php'; use TcDogrula\TcKimlik; exit(TcKimlik::dogrula('19191909122') && TcKimlik::neden('10000000147')['kod'] === 'HANE_11' ? 0 : 1);"
   java:

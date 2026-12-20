@@ -9,7 +9,7 @@ JavaScript için [README](README.md) dosyasına bakın. Aşağıdaki paketler do
 Python 3.9 veya üstü.
 
 ```
-pip install "git+https://github.com/omerfatihozdemir3866-cyber/tc-dogrula@python/v1.0.0#subdirectory=python"
+pip install tc-dogrula
 ```
 
 ```python

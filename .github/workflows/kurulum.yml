@@ -28,7 +28,7 @@ jobs:
     container: python:3.13
     steps:
       - run: |
-          pip install "git+$DEPO@python/v1.0.0#subdirectory=python"
+          pip install tc-dogrula
           python -c "from tc_dogrula import dogrula, neden; assert dogrula('19191909122') and neden('10000000147').kod == 'HANE_11'"
   php:
     runs-on: ubuntu-latest

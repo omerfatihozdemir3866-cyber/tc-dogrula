@@ -2,7 +2,7 @@
   "name": "tc-dogrula",
   "version": "1.1.0",
   "private": true,
-  "description": "TC Kimlik numarası doğrulama. Negatif mod hatasına karşı test edilmiştir.",
+  "description": "TC Kimlik numarası doğrulama.",
   "keywords": ["tc-kimlik", "tckn", "tckimlik", "turkish-id", "validation"],
   "license": "MIT",
   "author": "omerfatihozdemir3866-cyber",

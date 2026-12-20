@@ -28,7 +28,7 @@ jobs:
     container: python:3.13
     steps:
       - run: |
-          pip install "git+$DEPO@python/v1.0.0#subdirectory=python"
+          pip install tc-dogrula
           python -c "from tc_dogrula import dogrula, neden; assert dogrula('19191909122') and neden('10000000147').kod == 'HANE_11'"
   php:
     runs-on: ubuntu-latest
@@ -50,9 +50,8 @@ jobs:
     container: mcr.microsoft.com/dotnet/sdk:8.0
     steps:
       - run: |
-          dotnet new console -o deneme && cd deneme && mkdir paketler
-          curl -fsSL -o paketler/TcDogrula.1.0.0.nupkg "$DEPO/releases/download/csharp/v1.0.0/TcDogrula.1.0.0.nupkg"
-          dotnet add package TcDogrula --source ./paketler
+          dotnet new console -o deneme && cd deneme
+          dotnet add package TcDogrula
           echo 'using TcDogrula; return TcKimlik.Dogrula("19191909122") && TcKimlik.Neden("10000000147")?.Kod == "HANE_11" ? 0 : 1;' > Program.cs
           dotnet run
   go:

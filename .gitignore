@@ -1,2 +1,16 @@
 node_modules/
 *.tgz
+__pycache__/
+*.egg-info/
+build/
+bin/
+obj/
+out/
+target/
+Cargo.lock
+.build/
+Package.resolved
+.dart_tool/
+pubspec.lock
+vendor/
+composer.lock

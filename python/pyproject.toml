@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tc-dogrula"
+version = "1.0.0"
+description = "TC Kimlik numarası doğrulama"
+license = "MIT"
+requires-python = ">=3.9"
+
+[project.urls]
+Homepage = "https://github.com/omerfatihozdemir3866-cyber/tc-dogrula"
+
+[tool.setuptools]
+packages = ["tc_dogrula"]
+
+[tool.setuptools.package-data]
+tc_dogrula = ["py.typed"]

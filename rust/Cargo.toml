@@ -1,0 +1,11 @@
+[package]
+name = "tc-dogrula"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "TC Kimlik numarası doğrulama"
+license = "MIT"
+repository = "https://github.com/omerfatihozdemir3866-cyber/tc-dogrula"
+
+[dev-dependencies]
+serde_json = "1"

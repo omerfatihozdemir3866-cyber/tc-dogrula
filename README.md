@@ -2,23 +2,25 @@
 
 [![Test](https://github.com/omerfatihozdemir3866-cyber/tc-dogrula/actions/workflows/test.yml/badge.svg)](https://github.com/omerfatihozdemir3866-cyber/tc-dogrula/actions/workflows/test.yml)
 
-TC Kimlik numarasının kurala uyup uymadığını kontrol eden küçük bir JavaScript kütüphanesi. Başka pakete ihtiyaç duymaz; Node.js'te ve tarayıcıda çalışır.
+TC Kimlik numarasının kurala uyup uymadığını kontrol eden küçük bir kütüphane. Başka pakete ihtiyaç duymaz.
+
+Bu sayfa JavaScript sürümünü anlatır. **Python, PHP, Java, C#, Go, Rust, Swift ve Dart** için [DILLER.md](DILLER.md) dosyasına bakın.
 
 [English](README.en.md)
 
-## Kurulum
+## Kurulum (JavaScript)
 
 Henüz npm'de yok. Doğrudan GitHub'dan kurulur (Node.js 20 veya üstü):
 
 ```
-npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.0.0
+npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.1.0
 ```
 
 Tarayıcıda kurulum gerekmez:
 
 ```html
 <script type="module">
-  import { dogrula } from 'https://cdn.jsdelivr.net/gh/omerfatihozdemir3866-cyber/tc-dogrula@1.0.0/src/index.js';
+  import { dogrula } from 'https://cdn.jsdelivr.net/gh/omerfatihozdemir3866-cyber/tc-dogrula@1.1.0/src/index.js';
   console.log(dogrula('19191909122')); // true
 </script>
 ```
@@ -50,7 +52,7 @@ Boşluklar silinmez. Kullanıcıdan gelen metni önce `trim()` ile temizleyin.
 
 10\. hane şöyle bulunur: (tek hanelerin toplamı x 7 - çift hanelerin toplamı) mod 10.
 
-Birçok kod bunu doğrudan `% 10` ile yapar. JavaScript, PHP, Java, C# ve Go'da negatif bir sayının `%` sonucu da negatif olabilir:
+Birçok kod bunu doğrudan `% 10` ile yapar. JavaScript, PHP, Java, C#, Go, Rust ve Swift'te negatif bir sayının `%` sonucu da negatif olabilir:
 
 ```js
 -8 % 10;               // -8  (yanlış)
@@ -72,6 +74,8 @@ Sadece numaranın kurala uyduğunu söyler. Numaranın gerçek bir kişiye ait o
 ```
 npm test
 ```
+
+Bütün diller her değişiklikte [GitHub Actions](.github/workflows/test.yml) üzerinde derlenip test edilir.
 
 ## Hata bildirme
 

@@ -1,0 +1,38 @@
+# python/v1.0.0 gibi bir etiket gönderilince o dilin sürümünü yayınlar.
+name: Yayın
+
+on:
+  push:
+    tags: ["*/v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    env:
+      ETIKET: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Derle
+        run: |
+          mkdir dosyalar
+          surum="${ETIKET#*/v}"
+          case "${ETIKET%%/*}" in
+            python)
+              pipx run build --wheel --outdir dosyalar python ;;
+            java)
+              javac --release 11 -encoding UTF-8 -d sinif java/src/tcdogrula/TcKimlik.java
+              jar --create --file "dosyalar/tc-dogrula-$surum.jar" -C sinif . ;;
+            csharp)
+              dotnet pack csharp/TcDogrula -c Release -o dosyalar ;;
+          esac
+          ls -l dosyalar
+      - name: Sürümü oluştur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$ETIKET" --verify-tag --latest=false --title "$ETIKET" \
+            --notes "Kurulum ve kullanım: [DILLER.md](https://github.com/$GITHUB_REPOSITORY/blob/main/DILLER.md)" \
+            $(find dosyalar -type f)

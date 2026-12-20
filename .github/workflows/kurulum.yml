@@ -20,7 +20,7 @@ jobs:
     steps:
       - run: |
           echo '{"type":"module"}' > package.json
-          npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.1.0
+          npm install tc-dogrula
           echo "import {dogrula,neden} from 'tc-dogrula'; if(!dogrula('19191909122')||neden('10000000147').kod!=='HANE_11') process.exit(1)" > a.js
           node a.js
   python:

@@ -10,17 +10,17 @@ Bu sayfa JavaScript sürümünü anlatır. **Python, PHP, Java, C#, Go, Rust, Sw
 
 ## Kurulum (JavaScript)
 
-Henüz npm'de yok. Doğrudan GitHub'dan kurulur (Node.js 20 veya üstü):
+Node.js 20 veya üstü:
 
 ```
-npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.1.0
+npm install tc-dogrula
 ```
 
 Tarayıcıda kurulum gerekmez:
 
 ```html
 <script type="module">
-  import { dogrula } from 'https://cdn.jsdelivr.net/gh/omerfatihozdemir3866-cyber/tc-dogrula@1.1.0/src/index.js';
+  import { dogrula } from 'https://cdn.jsdelivr.net/npm/tc-dogrula@1.1.1/src/index.js';
   console.log(dogrula('19191909122')); // true
 </script>
 ```

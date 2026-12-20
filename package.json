@@ -1,7 +1,6 @@
 {
   "name": "tc-dogrula",
-  "version": "1.1.0",
-  "private": true,
+  "version": "1.1.1",
   "description": "TC Kimlik numarası doğrulama.",
   "keywords": ["tc-kimlik", "tckn", "tckimlik", "turkish-id", "validation"],
   "license": "MIT",

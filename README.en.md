@@ -4,10 +4,10 @@ A small, dependency-free library that checks whether a Turkish identity number (
 
 This page covers JavaScript (Node.js and browsers). For **Python, PHP, Java, C#, Go, Rust, Swift and Dart**, see the install commands and examples in [DILLER.md](DILLER.md) (in Turkish).
 
-Not on npm yet. Install from GitHub (Node.js 20 or later):
+Node.js 20 or later:
 
 ```
-npm install github:omerfatihozdemir3866-cyber/tc-dogrula#v1.1.0
+npm install tc-dogrula
 ```
 
 ```js

@@ -4,9 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tc-dogrula"
-version = "1.0.0"
+version = "1.0.1"
 description = "TC Kimlik numarası doğrulama"
+readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["tc-kimlik", "tckn", "turkish-id", "validation"]
 requires-python = ">=3.9"
 
 [project.urls]

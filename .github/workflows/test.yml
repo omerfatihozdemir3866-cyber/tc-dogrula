@@ -9,14 +9,101 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  javascript:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22, 24]
+        surum: [20, 22, 24]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version: ${{ matrix.surum }}
       - run: npm test
+
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        surum: ["3.9", "3.14"]
+    container: python:${{ matrix.surum }}-slim
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install ./python
+      - run: python -m unittest discover -s python -v
+
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        surum: ["8.1", "8.4"]
+    container: php:${{ matrix.surum }}-cli
+    steps:
+      - uses: actions/checkout@v7
+      - run: php -d error_reporting=-1 -d display_errors=1 php/test/test.php
+
+  java:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        surum: [11, 21]
+    container: eclipse-temurin:${{ matrix.surum }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: javac -encoding UTF-8 -Xlint:all -Werror -d out java/src/tcdogrula/TcKimlik.java java/test/TcKimlikTest.java
+      - run: java -cp out TcKimlikTest test-numaralari.json
+
+  csharp:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:8.0
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet run --project csharp/Test -c Release -- test-numaralari.json
+      - run: dotnet pack csharp/TcDogrula -c Release -o out
+
+  go:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        surum: ["1.21", "1"]
+    container: golang:${{ matrix.surum }}
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v7
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet -buildvcs=false ./...
+      - run: go test -v ./...
+
+  rust:
+    runs-on: ubuntu-latest
+    container: rust:latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo test
+      - run: rustup component add clippy rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+
+  swift:
+    runs-on: ubuntu-latest
+    container: swift:latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+
+  dart:
+    runs-on: ubuntu-latest
+    container: dart:stable
+    defaults:
+      run:
+        working-directory: dart
+    steps:
+      - uses: actions/checkout@v7
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: dart test

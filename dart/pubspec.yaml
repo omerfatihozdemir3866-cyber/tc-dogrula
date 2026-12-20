@@ -1,6 +1,6 @@
 name: tc_dogrula
 description: TC Kimlik numarasının kurala uyup uymadığını kontrol eder.
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/omerfatihozdemir3866-cyber/tc-dogrula
 
 environment:

@@ -1,10 +1,12 @@
 [package]
 name = "tc-dogrula"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.70"
 description = "TC Kimlik numarası doğrulama"
 license = "MIT"
+readme = "README.md"
+keywords = ["tckn", "tc-kimlik", "validation", "turkish"]
 repository = "https://github.com/omerfatihozdemir3866-cyber/tc-dogrula"
 
 [dev-dependencies]

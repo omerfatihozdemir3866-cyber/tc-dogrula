@@ -1,0 +1,102 @@
+# Paketleri mağazalar için hazırlar. Elle çalıştırılıp bir mağaza seçilirse yayımlar.
+name: Mağaza
+
+on:
+  pull_request:
+    paths: [python/**, csharp/**, rust/**, dart/**, .github/workflows/magaza.yml]
+  workflow_dispatch:
+    inputs:
+      magaza:
+        description: Yayımlanacak mağaza
+        type: choice
+        options: [pypi, nuget, crates]
+        required: true
+      nuget_kullanici:
+        description: NuGet kullanıcı adı (sadece nuget için)
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run build --outdir dist python
+      - run: pipx run twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pypi
+          path: dist
+
+  csharp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet pack csharp/TcDogrula -c Release -o dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nuget
+          path: dist
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo publish --dry-run
+        working-directory: rust
+
+  dart:
+    runs-on: ubuntu-latest
+    container: dart:stable
+    steps:
+      - uses: actions/checkout@v7
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: dart pub publish --dry-run
+        working-directory: dart
+
+  pypi-yayin:
+    if: github.event_name == 'workflow_dispatch' && inputs.magaza == 'pypi' && github.ref == 'refs/heads/main'
+    needs: python
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pypi
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  nuget-yayin:
+    if: github.event_name == 'workflow_dispatch' && inputs.magaza == 'nuget' && github.ref == 'refs/heads/main'
+    needs: csharp
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: nuget
+          path: dist
+      - uses: NuGet/login@v1
+        id: giris
+        with:
+          user: ${{ inputs.nuget_kullanici }}
+      - env:
+          ANAHTAR: ${{ steps.giris.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push dist/*.nupkg --api-key "$ANAHTAR" --source https://api.nuget.org/v3/index.json
+
+  crates-yayin:
+    if: github.event_name == 'workflow_dispatch' && inputs.magaza == 'crates' && github.ref == 'refs/heads/main'
+    needs: rust
+    runs-on: ubuntu-latest
+    environment: crates
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish
+        working-directory: rust

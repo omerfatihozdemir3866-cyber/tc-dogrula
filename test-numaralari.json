@@ -1,0 +1,25 @@
+{
+  "aciklama": "Kuralla üretilmiş yapay numaralardır, gerçek bir kişiye ait olmaları amaçlanmamıştır. 'fark' = tek hanelerin toplamı x 7 - çift hanelerin toplamı (ilk 9 hane).",
+  "gecerli": [
+    { "tc": "10000000146", "fark": 14, "not": "sıradan" },
+    { "tc": "12345678950", "fark": 155, "not": "sonu 0" },
+    { "tc": "11111111110", "fark": 31, "not": "tekrarlı, ama kurala uyar" },
+    { "tc": "19191909122", "fark": -8, "not": "negatif fark" },
+    { "tc": "39090909054", "fark": -15, "not": "negatif fark" },
+    { "tc": "19090901098", "fark": -21, "not": "negatif fark" },
+    { "tc": "19090909018", "fark": -29, "not": "olabilecek en küçük fark" },
+    { "tc": "19191904004", "fark": -10, "not": "negatif fark, 10. hane 0" }
+  ],
+  "gecersiz": [
+    { "tc": "19191909182", "kod": "HANE_10", "not": "Math.abs ile yapılan yanlış düzeltme bu 10. haneyi doğru sanır" },
+    { "tc": "19191909188", "kod": "HANE_10", "not": "Math.abs ile yapılan yanlış düzeltme bunu tümüyle kabul eder" },
+    { "tc": "10000000156", "kod": "HANE_10", "not": "10. hane yanlış" },
+    { "tc": "10000000147", "kod": "HANE_11", "not": "11. hane yanlış" },
+    { "tc": "01234567890", "kod": "ILK_HANE", "not": "0 ile başlıyor" },
+    { "tc": "1000000014", "kod": "UZUNLUK", "not": "10 hane" },
+    { "tc": "100000001460", "kod": "UZUNLUK", "not": "12 hane" },
+    { "tc": "1000000014a", "kod": "RAKAM", "not": "harf var" },
+    { "tc": " 10000000146", "kod": "RAKAM", "not": "boşluk var" },
+    { "tc": "", "kod": "RAKAM", "not": "boş" }
+  ]
+}

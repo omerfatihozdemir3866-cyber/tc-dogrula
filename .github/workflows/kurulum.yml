@@ -101,7 +101,7 @@ jobs:
               git:
                 url: $DEPO
                 path: dart
-                ref: dart/v1.0.0
+                ref: dart/v1.0.1
           SON
           dart pub get
           mkdir bin

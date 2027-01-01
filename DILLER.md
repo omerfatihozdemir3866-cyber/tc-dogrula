@@ -113,7 +113,7 @@ dependencies:
     git:
       url: https://github.com/omerfatihozdemir3866-cyber/tc-dogrula
       path: dart
-      ref: dart/v1.0.0
+      ref: dart/v1.0.1
 ```
 
 ```dart
